@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende Más</title>
+<link rel="stylesheet" href="/ods/demo/diseño.css">
+
+</head>
+
+<body>
+
+<header>
+        <div class="logo">
+            <span class="logo-bold"><img src="logo.png" alt="Mi foto" width="200"></span>
+        </div>
+    <nav>
+<a href="/ods/demo/index.html">Inicio</a>
+            <a href="/ods/demo/Cursos/cursos.html">Cursos gratuitos</a>
+            <a href="/ods/demo/apoyoescolar.html">Prevencion para el abandono escolar</a>
+            <a href="APOYOS COMUNITARIOS.html">Donaciones y apotos comunitarios</a>
+            <a href="/ods/demo/CEG.html" class="btn-donar-nav">Centros educativos gratuitos</a>
+    </nav>
+    </header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Cursos Gratuitos y Apoyo Escolar</h1>
+    <p>Educación accesible para niños y jóvenes</p>
+    <div class="search-container">
+        <input type="text" class="search-box" placeholder="Buscar cursos...">
+        <button class="search-btn">Buscar</button>
+    </div>
+</section>
+
+<!-- SUSCRIPCIÓN -->
+
+<section class="suscripcion-primaria">
+
+<h2>Inscribe a tu hijo en nuestros cursos</h2>
+
+<p>
+Regístrate para acceder a los cursos educativos de primaria
+y ayudar a fortalecer el aprendizaje de los estudiantes.
+</p>
+
+<div class="suscripcion-form">
+
+<input type="text" placeholder="Nombre del estudiante">
+
+<input type="email" placeholder="Correo del padre o tutor">
+
+<button>Suscribirse</button>
+
+</div>
+
+</section>
+
+<!-- FILTROS -->
+<section class="filtros">
+    <h2>Explora por nivel</h2>
+    <div class="filtro-botones">
+        <a href="/ods/demo/Cursos/primaria.html"><button>Primaria</button></a>
+        <a href="/ods/demo/Cursos/secundaria.html"><button>Secundaria</button></a>
+        <a href="/ods/demo/Cursos/bachillerato.html"><button>Bachillerato</button></a>
+        <a href="/ods/demo/Cursos/enlinea.html"><button>En linea</button></a>
+        <a href="/ods/demo/Cursos/presencial.html"><button>Presencial</button></a>
+    </div>
+</section>
+
+<!-- CURSOS GRATUITOS -->
+<section class="section">
+    <h2>Cursos Gratuitos</h2>
+    <div class="cards">
+
+        <div class="card">
+            <h3>Matemáticas Básicas</h3>
+            <p>Nivel: Secundaria</p>
+            <p>Duración: 8 semanas</p>
+            <button onclick="abrirCursoModal('Matemáticas Básicas')">Inscribirse</button>
+        </div>
+
+        <div class="card">
+            <h3>Comprensión Lectora</h3>
+            <p>Nivel: Primaria</p>
+            <p>Duración: 6 semanas</p>
+            <button onclick="abrirCursoModal('Comprensión Lectora')">Inscribirse</button>
+        </div>
+
+        <div class="card">
+            <h3>Álgebra Intermedia</h3>
+            <p>Nivel: Bachillerato</p>
+            <p>Duración: 10 semanas</p>
+            <button onclick="abrirCursoModal('Algebra Intermedia')">Inscribirse</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- APOYO ESCOLAR -->
+<section class="apoyo">
+    <h2>Apoyo Escolar Personalizado</h2>
+    <div class="cards">
+
+        <div class="card">
+            <h3>Tutoría Individual</h3>
+            <p>Atención personalizada para reforzar materias específicas.</p>
+            <button>Solicitar apoyo</button>
+        </div>
+
+        <div class="card">
+            <h3>Asesoría Grupal</h3>
+            <p>Refuerzo académico en grupos reducidos.</p>
+            <button>Solicitar apoyo</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="funciona">
+    <h2>¿Cómo funciona?</h2>
+    <div class="pasos">
+        <div class="paso">
+            <span>1</span>
+            <p>Regístrate</p>
+        </div>
+        <div class="paso">
+            <span>2</span>
+            <p>Elige tu curso</p>
+        </div>
+        <div class="paso">
+            <span>3</span>
+            <p>Confirma inscripción</p>
+        </div>
+        <div class="paso">
+            <span>4</span>
+            <p>Comienza clases</p>
+        </div>
+    </div>
+</section><!-- MODAL CURSOS (tipo apoyos) -->
+<div id="cursoModal" class="modal">
+  <div class="modal-content">
+
+    <h3 id="cursoTitulo">Curso</h3>
+
+    <!-- OPCIONES -->
+    <div id="cursoOpciones">
+      <p>¿Qué deseas hacer?</p>
+      <button onclick="mostrarFormularioCurso()" class="btn-card">Inscribirme</button>
+      <button onclick="cerrarCursoModal()" class="btn-white">Cancelar</button>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form id="formCurso" style="display:none; margin-top:20px;">
+
+      <input type="text" id="nombreCurso" placeholder="Nombre completo">
+      <span class="error-msg" id="errNombreCurso">Nombre requerido</span>
+
+      <input type="email" id="correoCurso" placeholder="Correo electrónico">
+      <span class="error-msg" id="errCorreoCurso">Correo inválido</span>
+
+      <textarea id="motivoCurso" placeholder="¿Por qué quieres inscribirte?" rows="3"></textarea>
+      <span class="error-msg" id="errMotivoCurso">Escribe un motivo</span>
+
+      <button type="submit" class="btn-card">Inscribirme</button>
+    </form>
+
+  </div>
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+    <h3>Aprende Más</h3>
+
+    <div class="footer-links">
+        <a href="#">Inicio</a>
+        <a href="#">Cursos</a>
+        <a href="#">Contacto</a>
+        <a href="#">Términos y Condiciones</a>
+    </div>
+
+    <p>© 2026 Aprende Más. Todos los derechos reservados.</p>
+</footer>
+
+
+<script src="app.js" defer></script>
+
+
+</body>
+</html>
